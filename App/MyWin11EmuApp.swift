@@ -1,5 +1,6 @@
 import SwiftUI
 import UniformTypeIdentifiers
+import UIKit
 
 struct VMConfig {
     var cpuCores: Int = 4
@@ -75,7 +76,7 @@ struct MyWin11EmuApp: App {
                         Button("Start VM Core") {
                             let args = config.qemuArguments()
                             appendLog("Launching QEMU with \(args.count) arguments...")
-                            let result = QEMUCore.startVM(withArguments: args)
+                            let result = QEMUCore.startVM(withArguments: args)?? "QEMUCore returned nil."
                             status = result
                             appendLog(result)
                         }
