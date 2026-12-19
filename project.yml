@@ -1,0 +1,11 @@
+name: MyWin11Emu
+options:
+  bundleIdPrefix: com.example
+targets:
+  MyWin11Emu:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    generateInfoPlist: true
+    sources:
+      - App
